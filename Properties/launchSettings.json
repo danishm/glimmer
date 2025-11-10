@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Glimmer (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Glimmer (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
