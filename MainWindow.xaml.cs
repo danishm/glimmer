@@ -1,52 +1,83 @@
 using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using Glimmer.Services;
-
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+using Microsoft.UI.Dispatching;
+using Microsoft.UI.Xaml;
 
 namespace Glimmer
 {
-    /// <summary>
-    /// An empty window that can be used on its own or navigated to within a Frame.
-    /// </summary>
     public sealed partial class MainWindow : Window
     {
+        private readonly ManagedClient _managedClient;
+        private readonly DispatcherQueue _uiDispatcher;
+        private DispatcherQueueTimer? _timer;
+        private bool _isUpdating;
+
         public MainWindow()
         {
             InitializeComponent();
 
-            // Kick off a background test of the ManagedClient when the window loads.
-            // Uses placeholder credentials — replace with valid credentials when testing.
-            _ = TestManagedClientAsync();
+            // create and reuse the ManagedClient instance (replace with secure credentials / config)
+            _managedClient = new ManagedClient("danish.mujeeb@gmail.com", "Brickelk19!");
+
+            // capture UI dispatcher and create a DispatcherQueueTimer to update once per second
+            _uiDispatcher = DispatcherQueue.GetForCurrentThread() ?? throw new InvalidOperationException("No UI dispatcher available");
+            _timer = _uiDispatcher.CreateTimer();
+            _timer.Interval = TimeSpan.FromMinutes(1);
+            _timer.Tick += Timer_Tick;
+            _timer.Start();
+
+            // do an immediate load as well
+            _ = LoadAndShowGlucoseAsync();
+
+            // subscribe to the Closed event
+            this.Closed += MainWindow_Closed;
         }
 
-        private static async Task TestManagedClientAsync()
+        private void MainWindow_Closed(object? sender, WindowEventArgs args)
         {
+            // stop timer to clean up background work
+            if (_timer != null)
+            {
+                _timer.Stop();
+                _timer.Tick -= Timer_Tick;
+                _timer = null;
+            }
+        }
+
+        private async void Timer_Tick(object? sender, object? args)
+        {
+            // fire-and-forget timer handler — avoid reentrancy
+            await LoadAndShowGlucoseAsync().ConfigureAwait(false);
+        }
+
+        private async Task LoadAndShowGlucoseAsync()
+        {
+            if (_isUpdating) return;
+            _isUpdating = true;
+
             try
             {
-                // Remove 'using' since ManagedClient does not implement IDisposable.
-                var client = new ManagedClient("danish.mujeeb@gmail.com", "Brickelk19!"); // IDE0090: 'new' expression can be simplified
-                var last = await client.GetLastValueAsync().ConfigureAwait(false);
-                Debug.WriteLine($"ManagedClient test: Last BG value={last.Value}, timestamp={last.Timestamp}");
+                // reuse the ManagedClient instance
+                var last = await _managedClient.GetLastValueAsync();
+
+                var valueFormatted = $"{last.Value}";
+                // Fix: Convert LLUTimestamp to DateTime, then use ToLocalTime()
+                var timestampFormatted = last.Timestamp.ToDateTime().ToLocalTime().ToString("g");
+
+                // update UI on dispatcher (timer handlers run on dispatcher, but keep this for safety)
+                _uiDispatcher.TryEnqueue(() => GlucoseLevelText.Text = valueFormatted);
+                _uiDispatcher.TryEnqueue(() => TimestampText.Text = timestampFormatted);
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"ManagedClient test failed: {ex}");
+                Debug.WriteLine($"ManagedClient load failed: {ex}");
+                _uiDispatcher.TryEnqueue(() => GlucoseLevelText.Text = "Error loading value");
+            }
+            finally
+            {
+                _isUpdating = false;
             }
         }
     }

@@ -13,10 +13,27 @@
         <MicaBackdrop />
     </Window.SystemBackdrop>
 
-    <Grid Background="Transparent" Padding="24">
-        <StackPanel Spacing="12">
-            <TextBlock Text="Glimmer" FontSize="28" FontWeight="SemiBold" />
-            <TextBox Text="Hello Glimmer" FontSize="20" Width="250" />
-        </StackPanel>
-    </Grid>
+    <Viewbox Stretch="Uniform">
+        <Grid Width="800" Height="600" Background="Transparent">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0"
+                       Text="Welcome to Glimmer!"
+                       HorizontalAlignment="Center" />
+            <TextBlock Grid.Row="1"
+                       x:Name="GlucoseLevelText"
+                       Margin="0,20,0,20"
+                       Text="000"
+                       FontSize="260"
+                       HorizontalAlignment="Center" />
+            <TextBlock Grid.Row="2"
+                       x:Name="TimestampText"
+                       Margin="0,20,0,20"
+                       FontSize="50"
+                       HorizontalAlignment="Center" />
+        </Grid>
+    </Viewbox>
 </Window>
