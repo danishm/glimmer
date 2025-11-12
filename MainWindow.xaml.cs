@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Glimmer.Services;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Windowing; // Add this using directive at the top of the file
 
 namespace Glimmer
 {
@@ -17,6 +18,15 @@ namespace Glimmer
         public MainWindow()
         {
             InitializeComponent();
+            ExtendsContentIntoTitleBar = true;  // enable modern window title
+            this.AppWindow.Resize(new Windows.Graphics.SizeInt32(800, 800));
+
+            // center it on screen
+            var displayArea = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Primary);
+            var centerPoint = displayArea.WorkArea;
+            int x = centerPoint.X + (centerPoint.Width - 800) / 2;
+            int y = centerPoint.Y + (centerPoint.Height - 800) / 2;
+            this.AppWindow.Move(new Windows.Graphics.PointInt32(x, y));
 
             // create and reuse the ManagedClient instance (replace with secure credentials / config)
             _managedClient = new ManagedClient("danish.mujeeb@gmail.com", "Brickelk19!");
@@ -64,7 +74,7 @@ namespace Glimmer
 
                 var valueFormatted = $"{last.Value}";
                 // Fix: Convert LLUTimestamp to DateTime, then use ToLocalTime()
-                var timestampFormatted = last.Timestamp.ToDateTime().ToLocalTime().ToString("g");
+                var timestampFormatted = last.Timestamp.ToDateTime().ToString("g");
 
                 // update UI on dispatcher (timer handlers run on dispatcher, but keep this for safety)
                 _uiDispatcher.TryEnqueue(() => GlucoseLevelText.Text = valueFormatted);
