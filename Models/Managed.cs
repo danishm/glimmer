@@ -9,11 +9,24 @@ namespace Glimmer.Models
 {
     public class BloodGlucoseReading
     {
-        [JsonPropertyName("value")]
-        public long Value { get; set; }
+        private readonly LLUGlucoseMeasurement _measurement;
 
-        [JsonPropertyName("timestamp")]
-        public LLUTimestamp Timestamp { get; set; }
+        public BloodGlucoseReading(LLUGlucoseMeasurement measurement)
+        {
+            _measurement = measurement;
+        }
+
+        public long Value => _measurement.Value;
+        public LLUTimestamp Timestamp => _measurement.Timestamp;
+        public string Color =>
+            _measurement.MeasurementColor switch
+            {
+                1 => "green",
+                2 => "yellow",
+                3 => "orange",
+                4 => "red",
+                _ => "unknown"
+            };
     }
 
     public class BloodGlucoseGraph

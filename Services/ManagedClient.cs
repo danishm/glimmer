@@ -27,47 +27,38 @@ namespace Glimmer.Services
 
             var measurement = connections.Data[0].GlucoseMeasurement;
 
-            var bgr = new BloodGlucoseReading
-            {
-                Value = measurement.Value,
-                Timestamp = measurement.Timestamp
-            };
-
+            var bgr = new BloodGlucoseReading(measurement);
             return bgr;
         }
 
-        public async Task<BloodGlucoseGraph> GetGraphValuesAsync()
-        {
-            var values = new List<BloodGlucoseReading>();
+        //public async Task<BloodGlucoseGraph> GetGraphValuesAsync()
+        //{
+        //    var values = new List<BloodGlucoseReading>();
 
-            var connections = await GetConnectionsAsync().ConfigureAwait(false);
+        //    var connections = await GetConnectionsAsync().ConfigureAwait(false);
 
-            if (connections?.Data == null || connections.Data.Count == 0)
-            {
-                throw new InvalidOperationException("could not find any patient connections");
-            }
+        //    if (connections?.Data == null || connections.Data.Count == 0)
+        //    {
+        //        throw new InvalidOperationException("could not find any patient connections");
+        //    }
 
-            var patientId = connections.Data[0].PatientID;
-            var graphResponse = await _client.GetGraphAsync(await GetAuthTicketAsync().ConfigureAwait(false), patientId).ConfigureAwait(false);
+        //    var patientId = connections.Data[0].PatientID;
+        //    var graphResponse = await _client.GetGraphAsync(await GetAuthTicketAsync().ConfigureAwait(false), patientId).ConfigureAwait(false);
 
-            if (graphResponse?.Data?.GraphData != null)
-            {
-                foreach (var item in graphResponse.Data.GraphData)
-                {
-                    values.Add(new BloodGlucoseReading
-                    {
-                        Value = item.Value,
-                        Timestamp = item.Timestamp
-                    });
-                }
-            }
+        //    if (graphResponse?.Data?.GraphData != null)
+        //    {
+        //        foreach (var item in graphResponse.Data.GraphData)
+        //        {
+        //            values.Add(new BloodGlucoseReading(item));
+        //        }
+        //    }
 
-            return new BloodGlucoseGraph
-            {
-                PatientID = patientId,
-                Values = values
-            };
-        }
+        //    return new BloodGlucoseGraph
+        //    {
+        //        PatientID = patientId,
+        //        Values = values
+        //    };
+        //}
 
         private async Task<LLUConnectionsResponse> GetConnectionsAsync()
         {
