@@ -7,13 +7,36 @@ namespace Glimmer.Services
 {
     internal class ManagedClient
     {
-        private readonly LLUHttpClient _client;
+        private readonly LLUHttpClient? _client;
+        private readonly ITokenCacheService _tokenCache;
         private LLLULoginResponseAuthTicket? _ticket;
         private LLUUserInfo? _userInfo;
+        private string? _email;
 
-        public ManagedClient(string email, string password)
+        /// <summary>
+        /// Create a ManagedClient with email and password credentials
+        /// </summary>
+        public ManagedClient(string email, string password, ITokenCacheService tokenCache)
         {
+            _email = email;
             _client = new LLUHttpClient(email, password);
+            _tokenCache = tokenCache;
+        }
+
+        /// <summary>
+        /// Create a ManagedClient with a pre-loaded token
+        /// </summary>
+        public ManagedClient(LLLULoginResponseAuthTicket ticket, string email, string userId, ITokenCacheService tokenCache)
+        {
+            _ticket = ticket ?? throw new ArgumentNullException(nameof(ticket));
+            _email = email;
+            _userInfo = new LLUUserInfo { ID = userId };
+            _tokenCache = tokenCache;
+            
+            // Create a dummy HTTP client for making API calls with the cached token
+            // We don't need real credentials since we already have a valid token
+            // The account-id header will be calculated from the userId, not the dummy credentials
+            _client = new LLUHttpClient("dummy@example.com", "dummy");
         }
 
         public async Task<BloodGlucoseReading> GetLastValueAsync()
@@ -31,35 +54,6 @@ namespace Glimmer.Services
             return bgr;
         }
 
-        //public async Task<BloodGlucoseGraph> GetGraphValuesAsync()
-        //{
-        //    var values = new List<BloodGlucoseReading>();
-
-        //    var connections = await GetConnectionsAsync().ConfigureAwait(false);
-
-        //    if (connections?.Data == null || connections.Data.Count == 0)
-        //    {
-        //        throw new InvalidOperationException("could not find any patient connections");
-        //    }
-
-        //    var patientId = connections.Data[0].PatientID;
-        //    var graphResponse = await _client.GetGraphAsync(await GetAuthTicketAsync().ConfigureAwait(false), patientId).ConfigureAwait(false);
-
-        //    if (graphResponse?.Data?.GraphData != null)
-        //    {
-        //        foreach (var item in graphResponse.Data.GraphData)
-        //        {
-        //            values.Add(new BloodGlucoseReading(item));
-        //        }
-        //    }
-
-        //    return new BloodGlucoseGraph
-        //    {
-        //        PatientID = patientId,
-        //        Values = values
-        //    };
-        //}
-
         private async Task<LLUConnectionsResponse> GetConnectionsAsync()
         {
             var ticket = await GetAuthTicketAsync().ConfigureAwait(false);
@@ -69,12 +63,22 @@ namespace Glimmer.Services
                 throw new InvalidOperationException("user info is not available");
             }
 
+            if (_client == null)
+            {
+                throw new InvalidOperationException("HTTP client is not available");
+            }
+
             var connections = await _client.GetConnectionsAsync(ticket, _userInfo.ID).ConfigureAwait(false);
             return connections ?? throw new InvalidOperationException("null response received from connections endpoint");
         }
 
         private async Task LoginAsync()
         {
+            if (_client == null)
+            {
+                throw new InvalidOperationException("Cannot login without credentials");
+            }
+
             var lr = await _client.LoginAsync().ConfigureAwait(false);
 
             if (lr == null)
@@ -84,6 +88,12 @@ namespace Glimmer.Services
 
             _ticket = lr.Data.AuthTicket;
             _userInfo = lr.Data.User;
+
+            // Cache the token for future use
+            if (_email != null)
+            {
+                await _tokenCache.SaveTokenAsync(_ticket, _email, _userInfo?.ID ?? "").ConfigureAwait(false);
+            }
         }
 
         private async Task<LLLULoginResponseAuthTicket> GetAuthTicketAsync()

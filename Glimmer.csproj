@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows10.0.22000.0</TargetFramework>
@@ -11,6 +11,7 @@
     <UseWinUI>true</UseWinUI>
     <EnableMsixTooling>true</EnableMsixTooling>
     <Nullable>enable</Nullable>
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Assets\NewFolder1\**" />
@@ -69,5 +70,11 @@
   </PropertyGroup>
   <ItemGroup>
     <PRIResource Remove="Assets\NewFolder1\**" />
+  </ItemGroup>
+  <!-- Ensure XAML views are properly compiled -->
+  <ItemGroup>
+    <Page Include="MainWindow.xaml" />
+    <Page Include="Views\DashboardView.xaml" />
+    <Page Include="Views\LoginView.xaml" />
   </ItemGroup>
 </Project>

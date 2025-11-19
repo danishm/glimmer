@@ -38,9 +38,33 @@ namespace Glimmer.Models
             set { _bloodDropBrush = value; OnPropertyChanged(); }
         }
 
-        public MainWindowViewModel(string email, string password)
+        public event EventHandler? LogoutRequested;
+
+        /// <summary>
+        /// Create a MainWindowViewModel with email and password credentials
+        /// </summary>
+        /// <param name="email">The email address associated with the account.</param>
+        /// <param name="password">The password for the account.</param>
+        /// <param name="tokenCache">The token cache service for managing authentication tokens.</param>
+        public MainWindowViewModel(string email, string password, ITokenCacheService tokenCache)
         {
-            _managedClient = new ManagedClient(email, password);
+            _managedClient = new ManagedClient(email, password, tokenCache);
+            _uiDispatcher = DispatcherQueue.GetForCurrentThread()
+                ?? throw new InvalidOperationException("No UI dispatcher available");
+
+            InitializeTimer();
+        }
+
+        /// <summary>
+        /// Create a MainWindowViewModel with a cached token
+        /// </summary>
+        /// <param name="ticket">The authentication ticket containing the cached token.</param>
+        /// <param name="email">The email address associated with the account.</param>
+        /// <param name="userId">The user ID for the account.</param>
+        /// <param name="tokenCache">The token cache service for managing authentication tokens.</param>
+        public MainWindowViewModel(LLLULoginResponseAuthTicket ticket, string email, string userId, ITokenCacheService tokenCache)
+        {
+            _managedClient = new ManagedClient(ticket, email, userId, tokenCache);
             _uiDispatcher = DispatcherQueue.GetForCurrentThread()
                 ?? throw new InvalidOperationException("No UI dispatcher available");
 
@@ -99,6 +123,11 @@ namespace Glimmer.Models
                 "red" => new SolidColorBrush(Windows.UI.Color.FromArgb(255, 255, 0, 0)),        // Red - High
                 _ => new SolidColorBrush(Windows.UI.Color.FromArgb(255, 128, 128, 128))         // Gray - Unknown
             };
+        }
+
+        public void OnLogoutRequested()
+        {
+            LogoutRequested?.Invoke(this, EventArgs.Empty);
         }
 
         public void Cleanup()

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Glimmer.Views.DashboardView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+        <!-- Main content - Viewbox centered and resized uniformly -->
+        <Viewbox Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="40">
+            <Grid Background="Transparent">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <FontIcon Glyph="&#xEB42;" FontSize="84" Grid.Row="0"
+                          Foreground="{Binding BloodDropBrush}" />
+
+                <TextBlock Grid.Row="1"
+                           Margin="0,20,0,20"
+                           Text="{Binding GlucoseLevel}"
+                           FontSize="400"
+                           HorizontalAlignment="Center" />
+                <TextBlock Grid.Row="2"
+                           Margin="0,20,0,20"
+                           Text="{Binding Timestamp}"
+                           FontSize="40"
+                           HorizontalAlignment="Center" />
+            </Grid>
+        </Viewbox>
+
+        <!-- Logout button - overlaid in top-right corner, outside the uniform scaling -->
+        <Button x:Name="LogoutButton" 
+                Content="Logout" 
+                Click="LogoutButton_Click"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Right"
+                Margin="40"
+                Padding="12,8,12,8"
+                FontSize="14"
+                Background="{ThemeResource ButtonBackground}" />
+    </Grid>
+</UserControl>
