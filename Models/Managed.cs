@@ -18,6 +18,7 @@ namespace Glimmer.Models
 
         public long Value => _measurement.Value;
         public LLUTimestamp Timestamp => _measurement.Timestamp;
+        public long TrendArrow => _measurement.TrendArrow;
         public string Color =>
             _measurement.MeasurementColor switch
             {

@@ -5,43 +5,74 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="using:Glimmer.Converters"
     mc:Ignorable="d">
 
-    <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-        <!-- Main content - Viewbox centered and resized uniformly -->
-        <Viewbox Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="40">
-            <Grid Background="Transparent">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-                <FontIcon Glyph="&#xEB42;" FontSize="110" Grid.Row="0"
-                          Foreground="{Binding BloodDropBrush}" />
-                
-                <TextBlock Grid.Row="1"
-                           Margin="0,50,0,50"
-                           Text="{Binding GlucoseLevel}"
-                           FontSize="300"
-                           TextLineBounds="Tight"
-                           HorizontalAlignment="Center" />
-                <TextBlock Grid.Row="2"
-                           Margin="0,20,0,20"
-                           Text="{Binding Timestamp}"
-                           FontSize="20"
-                           HorizontalAlignment="Center" />
-            </Grid>
-        </Viewbox>
+    <UserControl.Resources>
+        <local:TrendArrowConverter x:Key="TrendArrowConverter" />
+    </UserControl.Resources>
 
-        <!-- Logout button - overlaid in top-right corner, outside the uniform scaling -->
-        <Button x:Name="LogoutButton" 
-                Content="Logout" 
-                Click="LogoutButton_Click"
-                VerticalAlignment="Top"
-                HorizontalAlignment="Right"
-                Margin="40"
-                Padding="12,8,12,8"
-                FontSize="14"
-                Background="{ThemeResource ButtonBackground}" />
-    </Grid>
+    <!-- Main content - Viewbox centered and resized uniformly -->
+    <Viewbox Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="40">
+        <Grid Background="Transparent">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" HorizontalAlignment="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <FontIcon Glyph="&#xEB42;" FontSize="100" 
+                              Foreground="{Binding BloodDropBrush}" 
+                              HorizontalAlignment="Center" />
+                    <FontIcon Glyph="{Binding TrendArrow, Converter={StaticResource TrendArrowConverter}}"
+                              FontSize="40"
+                              FontWeight="ExtraBold"
+                              Foreground="{Binding BloodDropBrush}"
+                              HorizontalAlignment="Center"
+                              Margin="0,20,0,0" />
+                </StackPanel>
+            </Grid>
+            
+            <!-- Glassy background container for glucose level -->
+            <Grid Grid.Row="1"
+                  Margin="0,20,0,20"
+                  Padding="70,50,70,50"
+                  Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  CornerRadius="20">
+                <Grid.BackgroundTransition>
+                    <BrushTransition Duration="0:0:0.167" />
+                </Grid.BackgroundTransition>
+                
+                <TextBlock Text="{Binding GlucoseLevel}"
+                           FontSize="250"
+                           TextLineBounds="Tight"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+            </Grid>
+            
+            <TextBlock Grid.Row="2"
+                       Margin="0,0,0,20"
+                       Text="{Binding Timestamp}"
+                       FontSize="20"
+                       HorizontalAlignment="Center" />
+
+            <Button x:Name="LogoutButton" 
+                    Grid.Row="3"
+                    Click="LogoutButton_Click"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Padding="16,10,16,10"
+                    FontSize="14">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <FontIcon Glyph="&#xE7E8;" FontSize="12" />
+                    <TextBlock Text="Logout" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+        </Grid>
+    </Viewbox>
 </UserControl>

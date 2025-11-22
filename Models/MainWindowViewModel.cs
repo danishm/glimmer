@@ -19,6 +19,7 @@ namespace Glimmer.Models
         private string _glucoseLevel = "000";
         private string _timestamp = "";
         private Brush _bloodDropBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 255, 0, 0)); // Red
+        private long _trendArrow = 0;
 
         public string GlucoseLevel
         {
@@ -36,6 +37,12 @@ namespace Glimmer.Models
         {
             get => _bloodDropBrush;
             set { _bloodDropBrush = value; OnPropertyChanged(); }
+        }
+
+        public long TrendArrow
+        {
+            get => _trendArrow;
+            set { _trendArrow = value; OnPropertyChanged(); }
         }
 
         public event EventHandler? LogoutRequested;
@@ -99,6 +106,7 @@ namespace Glimmer.Models
                 GlucoseLevel = $"{last.Value}";
                 Timestamp = FormatTimestamp(last.Timestamp.ToDateTime());
                 BloodDropBrush = GetBrushForColor(last.Color);
+                TrendArrow = last.TrendArrow;
             }
             catch (Exception ex)
             {

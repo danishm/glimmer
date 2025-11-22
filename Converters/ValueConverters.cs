@@ -62,4 +62,29 @@ namespace Glimmer.Converters
             throw new NotImplementedException();
         }
     }
+
+    public class TrendArrowConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, string language)
+        {
+            if (value is long trendValue)
+            {
+                return trendValue switch
+                {
+                    1 => "\uE72B",  // Arrow Down
+                    2 => "\uE74B",  // Arrow Down Right
+                    3 => "\uE72A",  // Arrow Right
+                    4 => "\uE74A",  // Arrow Up Right
+                    5 => "\uE729",  // Arrow Up
+                    _ => ""
+                };
+            }
+            return "";
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, string language)
+        {
+            throw new NotImplementedException();
+        }
+    }
 }
