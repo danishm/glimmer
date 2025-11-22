@@ -102,7 +102,7 @@ Glimmer is a convenience dashboard only.
 ### Clone the repo
 
 ```sh
-git clone https://github.com/ADD_YOUR_GITHUB_USERNAME/glimmer.git
+git clone https://github.com/danishm/glimmer.git
 cd glimmer
 ```
 
