@@ -1,9 +1,12 @@
-﻿# Glimmer  
+<p align="center">
+  <img width="150" height="150" alt="Glimmer1024x1024" src="https://github.com/user-attachments/assets/596fe822-27f0-40a2-8d94-f22dfdec22d4" />
+</p>
+
+ # Glimmer  
 *A modern Windows desktop viewer for LibreView / LibreLinkUp glucose data.*
 
-![App Logo](ADD_LOGO_IMAGE_URL_HERE)
 
----
+
 
 ## ✨ Overview
 
@@ -22,7 +25,6 @@ It features:
 
 > ⚠️ **Note:** This project is **unofficial** and not affiliated with Abbott, Libre, LibreView, or LibreLinkUp.
 
----
 
 ## 📸 Screenshots
 
@@ -30,17 +32,14 @@ It features:
 
 > *Latest glucose reading with trend and timestamp.*
 
-![Dashboard](ADD_DASHBOARD_IMAGE_URL_HERE)
-
----
+<img width="479" height="452" alt="Glimmer Dashboard" src="https://github.com/user-attachments/assets/3f09cb36-4bac-4c42-9f59-98f92f9b5352" />
 
 ### 🔐 Login Screen
 
 > *Enter your LibreView/LibreLinkUp credentials to connect.*
 
-![Login](ADD_LOGIN_IMAGE_URL_HERE)
+<img width="479" height="452" alt="Glimmer Login" src="https://github.com/user-attachments/assets/9626bcf2-c946-46fc-8167-7dfb21127121" />
 
----
 
 ## 🚀 Features
 
@@ -52,17 +51,14 @@ It features:
 - **Single-window, distraction-free UI**  
 - **MSIX-packaged**, safe and clean installation  
 
----
 
 ## 🛠 Technologies Used
 
 - **WinUI 3** (Windows App SDK)
-- **.NET 6/7**
+- **.NET 8**
 - **LibreLinkUp REST endpoints** (unofficial)
 - **MSIX packaging**
 - **C# + MVVM architecture**
-
----
 
 ## 📦 Download & Installation
 
@@ -80,17 +76,13 @@ If Windows shows a SmartScreen prompt:
 
 (Occurs because the app is unsigned. This is normal for hobby/open-source MSIX packages.)
 
----
-
 ## 🔧 Configuration
 
 When first launched:
 
-- Enter your **LibreView / LibreLinkUp** email + password  
+- Enter your **LibreLinkUp** email + password  
 - Glimmer saves no data locally except auth tokens required to perform API calls  
 - You can log out at any time
-
----
 
 ## ⚖️ Legal / Disclaimer
 
@@ -122,20 +114,6 @@ Glimmer.sln
 
 Build & run using Visual Studio 2022.
 
----
-
-## 📁 Repository Structure
-
-```
-/Glimmer               # Main WinUI 3 application
-/Glimmer.Package      # Windows packaging project (MSIX)
-/images               # (Optional) screenshots if you decide to include them
-README.md
-LICENSE
-```
-
----
-
 ## 📝 Roadmap
 
 - [ ] Graph of recent readings  
@@ -143,8 +121,6 @@ LICENSE
 - [ ] Optional compact widget mode  
 - [ ] Local history caching  
 - [ ] Multiple-account support  
-
----
 
 ## 🤝 Contributing
 
@@ -156,14 +132,10 @@ Feel free to open:
 - Feature requests  
 - UI/UX improvements  
 
----
-
 ## 📜 License
 
 This project is licensed under the **MIT License**.  
 See [`LICENSE`](LICENSE) for details.
-
----
 
 ## ❤️ Acknowledgements
 
