@@ -75,5 +75,5 @@ jobs:
       run: dotnet restore Glimmer.sln
 
     - name: Build
-      run: dotnet build Glimmer.sln -c Release /p:PublishTrimmed=false --no-restore
+      run: dotnet build Glimmer.sln -c Release /p:PublishTrimmed=false /p:PublishReadyToRun=false --no-restore
     
