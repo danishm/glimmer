@@ -44,6 +44,7 @@ namespace Glimmer
         protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {
             _window = new MainWindow();
+            _window.AppWindow.SetIcon("Assets/Glimmer.ico");
             _window.Activate();
         }
     }

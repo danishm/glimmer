@@ -16,18 +16,19 @@
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <FontIcon Glyph="&#xEB42;" FontSize="84" Grid.Row="0"
+                <FontIcon Glyph="&#xEB42;" FontSize="110" Grid.Row="0"
                           Foreground="{Binding BloodDropBrush}" />
-
+                
                 <TextBlock Grid.Row="1"
-                           Margin="0,20,0,20"
+                           Margin="0,50,0,50"
                            Text="{Binding GlucoseLevel}"
-                           FontSize="400"
+                           FontSize="300"
+                           TextLineBounds="Tight"
                            HorizontalAlignment="Center" />
                 <TextBlock Grid.Row="2"
                            Margin="0,20,0,20"
                            Text="{Binding Timestamp}"
-                           FontSize="40"
+                           FontSize="20"
                            HorizontalAlignment="Center" />
             </Grid>
         </Viewbox>

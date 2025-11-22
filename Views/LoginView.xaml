@@ -11,7 +11,10 @@
         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="20" Width="400">
             <!-- Logo/Title -->
             <StackPanel HorizontalAlignment="Center" Spacing="10" Margin="0,0,0,20">
-                <FontIcon Glyph="&#xEB42;" FontSize="64" HorizontalAlignment="Center" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                <Image Source="ms-appx:///Assets/Glimmer1024x1024.png" 
+                       Width="150" 
+                       Height="150" 
+                       HorizontalAlignment="Center" />
                 <TextBlock Text="Glimmer" FontSize="48" FontWeight="Bold" HorizontalAlignment="Center" />
                 <TextBlock Text="LibreView Glucose Monitor" FontSize="16" HorizontalAlignment="Center" Opacity="0.7" />
             </StackPanel>
@@ -21,12 +24,14 @@
                      x:Name="EmailBox"
                      Text="{Binding Email, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                      PlaceholderText="Enter your email"
-                     IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBooleanConverter}}" />
+                     IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBooleanConverter}}"
+                     KeyDown="EmailBox_KeyDown" />
 
             <!-- Password Input -->
             <PasswordBox x:Name="PasswordBox" 
                         Header="Password"
-                        PlaceholderText="Enter your password" />
+                        PlaceholderText="Enter your password"
+                        KeyDown="PasswordBox_KeyDown" />
 
             <!-- Error Message -->
             <TextBlock Text="{Binding ErrorMessage}" 

@@ -97,7 +97,7 @@ namespace Glimmer.Models
                 var last = await _managedClient.GetLastValueAsync();
 
                 GlucoseLevel = $"{last.Value}";
-                Timestamp = last.Timestamp.ToDateTime().ToString("g");
+                Timestamp = FormatTimestamp(last.Timestamp.ToDateTime());
                 BloodDropBrush = GetBrushForColor(last.Color);
             }
             catch (Exception ex)
@@ -110,6 +110,14 @@ namespace Glimmer.Models
             {
                 _isUpdating = false;
             }
+        }
+
+        private string FormatTimestamp(DateTime dateTime)
+        {
+            // Format: "Last updated · Nov 22, 2025 · 4:22 PM"
+            string dateString = dateTime.ToString("MMM d, yyyy");
+            string timeString = dateTime.ToString("h:mm tt");
+            return $"Last updated · {dateString} · {timeString}";
         }
 
         private Brush GetBrushForColor(string color)
