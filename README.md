@@ -32,13 +32,17 @@ It features:
 
 > *Latest glucose reading with trend and timestamp.*
 
-<img width="479" height="452" alt="Glimmer Dashboard" src="https://github.com/user-attachments/assets/3f09cb36-4bac-4c42-9f59-98f92f9b5352" />
+<p align="center">
+  <img width="479" height="452" alt="Glimmer Dashboard" src="https://github.com/user-attachments/assets/3f09cb36-4bac-4c42-9f59-98f92f9b5352" />
+</p>
 
 ### 🔐 Login Screen
 
 > *Enter your LibreView/LibreLinkUp credentials to connect.*
 
-<img width="479" height="452" alt="Glimmer Login" src="https://github.com/user-attachments/assets/9626bcf2-c946-46fc-8167-7dfb21127121" />
+<p align="center">
+  <img width="479" height="452" alt="Glimmer Login" src="https://github.com/user-attachments/assets/9626bcf2-c946-46fc-8167-7dfb21127121" />
+</p>
 
 
 ## 🚀 Features
