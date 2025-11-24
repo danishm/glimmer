@@ -68,10 +68,10 @@ It features:
 
 You can download the latest release here:
 
-👉 **[Download Glimmer (Releases)](ADD_RELEASES_PAGE_LINK_HERE)**
+👉 **[Download Glimmer (Releases)](https://github.com/danishm/glimmer/releases)**
 
 ### To install:
-1. Download the `.msixbundle` from the latest release  
+1. Download the `.msix` from the latest release  
 2. Double-click the file  
 3. Click **Install**  
 
